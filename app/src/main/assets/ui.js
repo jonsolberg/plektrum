@@ -10,7 +10,7 @@
 
 const $ = (s, el = document) => el.querySelector(s);
 const AND = window.Android || null;
-const VERSION = '1.38';
+const VERSION = '1.39';
 const REPO = 'https://github.com/jonsolberg/plektrum';
 const KOFI = 'https://ko-fi.com/jonsolberg';
 
@@ -32,7 +32,7 @@ const STR = {
     chords: 'Chords', studio: 'Studio', circle: 'Circle', scales: 'Scales', tuner: 'Tuner', practice: 'Practice',
     search: 'Find a chord – Am7, C/G, F♯m7♭5 …', searchL: 'Search', searchShort: 'Find chord', favourites: 'Favourites', noFavs: 'Tap ☆ on a chord to keep it here.',
     root: 'Root', type: 'Type', bass: 'Bass note', none: 'none', strum: 'Strum', arp: 'Arpeggio',
-    fingering: 'Fingering {i} of {n}', atFret: 'from fret {n}', openPos: 'open position', noVoicing: 'No playable fingering for this one.',
+    fingering: 'Fingering {i} of {n}', atFret: 'from fret {n}', openPos: 'open position', alsoWritten: 'Also written', noVoicing: 'No playable fingering for this one.',
     favAdded: 'Saved to favourites', favRemoved: 'Removed from favourites', swipe: 'swipe or tap the arrows for more', otherFing: 'Other fingerings', fingers: 'Fingers', bassShort: 'bass',
     key: 'Key', major: 'Major', minor: 'Minor', tempo: 'Tempo', play: 'Play', stop: 'Stop', transpose: 'Transpose',
     clear: 'Clear', perChord: 'Beats per chord', pattern: 'Pattern', pOnce: 'Once', pBeats: 'Every beat', pDU: 'Down-up', pArp: 'Picking',
@@ -93,7 +93,7 @@ const STR = {
     chords: 'Ackord', studio: 'Studio', circle: 'Kvintcirkel', scales: 'Skalor', tuner: 'Stämapparat', practice: 'Öva',
     search: 'Sök ackord – Am7, C/G, F♯m7♭5 …', searchL: 'Sök', searchShort: 'Sök ackord', favourites: 'Favoriter', noFavs: 'Tryck på ☆ vid ett ackord för att spara det här.',
     root: 'Grundton', type: 'Typ', bass: 'Baston', none: 'ingen', strum: 'Slag', arp: 'Arpeggio',
-    fingering: 'Grepp {i} av {n}', atFret: 'från band {n}', openPos: 'öppet läge', noVoicing: 'Inget spelbart grepp för det här ackordet.',
+    fingering: 'Grepp {i} av {n}', atFret: 'från band {n}', openPos: 'öppet läge', alsoWritten: 'Skrivs också', noVoicing: 'Inget spelbart grepp för det här ackordet.',
     favAdded: 'Sparat bland favoriter', favRemoved: 'Borttaget från favoriter', swipe: 'svep eller tryck på pilarna för fler', otherFing: 'Fler grepp', fingers: 'Fingrar', bassShort: 'bas',
     key: 'Tonart', major: 'Dur', minor: 'Moll', tempo: 'Tempo', play: 'Spela', stop: 'Stopp', transpose: 'Transponera',
     clear: 'Rensa', perChord: 'Slag per ackord', pattern: 'Komp', pOnce: 'Ett slag', pBeats: 'Varje slag', pDU: 'Ner-upp', pArp: 'Plock',
@@ -708,7 +708,8 @@ const Chords = {
       <div class="card">
         <div class="chordhead">
           <div class="grow" style="min-width:0"><div class="chordname">${cname(c.r, c.t, c.b)}</div>
-          <div class="chordlong">${nn(c.r)} ${L(T)}${c.b != null ? ' / ' + nn(c.b) : ''}</div></div>
+          <div class="chordlong">${nn(c.r)} ${L(T)}${c.b != null ? ' / ' + nn(c.b) : ''}</div>
+          ${(ALSO[T.sfx] || []).length ? `<div class="chordalso">${t('alsoWritten')} ${ALSO[T.sfx].map(a => esc(nn(c.r, sp) + a + (c.b != null ? '/' + nn(c.b, sp) : ''))).join(' · ')}</div>` : ''}</div>
           <button class="iconbtn star ${this.isFav() ? 'on' : ''}" data-a="fav" aria-label="favourite">${I.star}</button>
         </div>
         <div class="instrow">

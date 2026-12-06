@@ -31,8 +31,11 @@ The app has six tabs: **Chords, Studio, Circle, Scales, Tuner** and **Practice**
 - Guitar, ukulele (standard and baritone), mandolin, 5-string banjo, tenor banjo and bass.
 - 36 chord types in all 12 keys, plus slash chords over any bass note.
 - Alternative tunings such as open G, open D, DADGAD, drop D and low-G ukulele (for example, how to play Cm in open G).
-- Up to 24 fingerings per chord, easiest first, worked out on the phone for each instrument.
+- Up to 24 fingerings per chord, worked out on the phone for each instrument. On the guitar the first one is the
+  ordinary chord-book shape (the open chord, or the lowest E- or A-shape barre chord).
 - Charts show fingers, note names or intervals (1, 3, 5 …). Search by name (`Am7`, `C/G`, `F#m7b5` …) and swipe between fingerings.
+- Chord names are written in different ways in different books: each chord also shows its other common names
+  (Emaj7 = EM7 = EΔ7, Bm7♭5 = Bø), and all of them can be searched for.
 - Strum or arpeggio playback, with the dots lighting up as each string sounds. Unlimited favourites.
 
 ### Studio
@@ -61,7 +64,8 @@ the scale. Tap a note to hear it.
 - **Music theory:** 52 short lessons in nine chapters, one a week for a year – from tuning and your first chords
   to reading music, CAGED, jazz chords and writing your own songs. Each lesson has examples on the piano, the guitar
   neck and in sheet music that you can play, a *Try it* exercise and a summary. The whole course can be saved as a
-  PDF book ([sample](docs/plektrum-music-theory.pdf)) or read as an [e-book (EPUB)](docs/plektrum-music-theory.epub).
+  PDF book or read as an e-book: [PDF](docs/plektrum-music-theory.pdf) and [EPUB](docs/plektrum-music-theory.epub) in English,
+  [PDF](docs/plektrum-musikteori.pdf) and [EPUB](docs/plektrum-musikteori.epub) in Swedish (with H note names).
 - **Metronome:** 2/4 to 12/8 plus 5/8 and 7/8, subdivisions, swing, tap tempo and accent patterns.
 - **Quizzes** – ten questions each, with four levels (*Novice, Medium, Advanced, Expert*) and the best score kept per level.
   After every answer an explanation shows *why*, so the quizzes teach even if you know no theory.

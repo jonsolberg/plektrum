@@ -89,7 +89,22 @@ const ALIAS = {
   '+7': 'aug7', '7+5': 'aug7', '7#5': 'aug7', 'mM7': 'mmaj7', 'm(maj7)': 'mmaj7', 'minmaj7': 'mmaj7', 'm/maj7': 'mmaj7', 'mmaj7': 'mmaj7',
   'M9': 'maj9', 'min9': 'm9', '-9': 'm9', 'M13': 'maj13', 'dom7': '7', '7-9': '7b9', '7+9': '7#9', 'min6': 'm6', '-6': 'm6',
   'add4': 'add11', 'sus9': '9sus4', '9sus': '9sus4', '7-5': '7b5', 'M7#11': 'maj7#11', 'maj7(#11)': 'maj7#11', 'no3': '5', '(no3)': '5',
-  'madd2': 'madd9', 'm69': '6/9',
+  'madd2': 'madd9', 'm(add9)': 'madd9', 'm(add2)': 'madd9', '6add9': '6/9', '6(add9)': '6/9',
+  'Δ9': 'maj9', 'ma9': 'maj9', 'Δ13': 'maj13', 'ma13': 'maj13', 'Δ7#11': 'maj7#11', '-Δ7': 'mmaj7', '-Δ': 'mmaj7', 'mΔ7': 'mmaj7', 'mΔ': 'mmaj7',
+  'min11': 'm11', '-11': 'm11', 'min13': 'm13', '-13': 'm13', 'mi9': 'm9', 'mi6': 'm6', 'mi11': 'm11', 'mi13': 'm13',
+  '7(b9)': '7b9', '7(#9)': '7#9', '7(#11)': '7#11', '7(b5)': '7b5', 'dim(b5)': 'dim', 'mb5': 'dim', 'm(b5)': 'dim',
+  '7(#5)': 'aug7', '(#5)': 'aug', 'aug(7)': 'aug7', 'sus(4)': 'sus4', 'sus(2)': 'sus2', 'add(9)': 'add9', 'add(11)': 'add11',
+};
+/* Other ways the same chord is written – different books, countries and genres use different styles.
+   Shown under the chord name; all of them can also be typed into the search. */
+const ALSO = {
+  '': ['M', 'maj'], 'm': ['min', '−'], '7': ['dom7'], 'maj7': ['M7', 'Δ7', 'Δ'], 'm7': ['min7', '−7'],
+  '5': ['(no3)'], 'sus4': ['sus'], 'add9': ['add2'], 'm6': ['min6', '−6'],
+  'dim': ['°', 'm♭5'], 'aug': ['+', '(♯5)'], 'dim7': ['°7'], 'm7b5': ['ø', 'ø7', 'm7(♭5)'],
+  'mmaj7': ['mM7', 'm(maj7)', '−Δ7'], '7sus4': ['7sus'], 'aug7': ['+7', '7♯5'], '7b5': ['7(♭5)'],
+  'madd9': ['m(add9)', 'madd2'], '6/9': ['69', '6add9'], 'maj9': ['M9', 'Δ9'], 'm9': ['min9', '−9'],
+  '9sus4': ['9sus'], '7b9': ['7(♭9)'], '7#9': ['7(♯9)'], 'add11': ['add4'], 'm11': ['min11', '−11'],
+  '7#11': ['7(♯11)'], 'maj7#11': ['M7♯11', 'Δ7♯11'], 'maj13': ['M13', 'Δ13'], 'm13': ['min13', '−13'],
 };
 function letterPc(L, acc) {
   L = L.toUpperCase();
@@ -103,7 +118,7 @@ function letterPc(L, acc) {
   return mod12(pc);
 }
 function parseChord(str) {
-  const s = str.trim().replace(/♯/g, '#').replace(/♭/g, 'b').replace(/\s+/g, '');
+  const s = str.trim().replace(/♯/g, '#').replace(/♭/g, 'b').replace(/[−–]/g, '-').replace(/\s+/g, '');
   const m = /^([A-Ha-h])([#b]?)(.*?)(?:\/([A-Ha-h])([#b]?))?$/.exec(s);
   if (!m) return null;
   const r = letterPc(m[1], m[2]);
@@ -762,6 +777,6 @@ function targetFreq(m, a4, temp, root) {
 })();
 
 if (typeof module !== 'undefined') module.exports = {
-  STD, CHORD_INSTS, TYPES, SCALES, TUNINGS, INSTRUMENTS, TEMPERAMENTS, TEMPER_GROUPS, SCALE_GROUPS, scaleInstruments, scaleChords, stepPattern, spellScale, PROGRESSIONS, CIRCLE, Theory, nn, voicings, parseChord, chordName,
+  STD, CHORD_INSTS, TYPES, ALSO, ALIAS, SCALES, TUNINGS, INSTRUMENTS, TEMPERAMENTS, TEMPER_GROUPS, SCALE_GROUPS, scaleInstruments, scaleChords, stepPattern, spellScale, PROGRESSIONS, CIRCLE, Theory, nn, voicings, parseChord, chordName,
   scalePositions, romanChord, keySignature, targetFreq, typeIndex,
 };
