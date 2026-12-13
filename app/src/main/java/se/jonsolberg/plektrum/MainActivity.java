@@ -353,6 +353,16 @@ public class MainActivity extends Activity {
     }
 
     private class Bridge {
+        /** versionName from build.gradle.kts, shown in About and on printed sheets. */
+        @JavascriptInterface
+        public String version() {
+            try {
+                return getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+            } catch (Exception e) {
+                return "";
+            }
+        }
+
         /** The metronome's or the backing's tempo and play/stop, to Tactus on a Garmin watch. */
         @JavascriptInterface
         public void tactus(double bpm, boolean playing) {

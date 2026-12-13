@@ -10,7 +10,8 @@
 
 const $ = (s, el = document) => el.querySelector(s);
 const AND = window.Android || null;
-const VERSION = '1.39';
+// The app's real version (versionName in build.gradle.kts); the fallback is for the browser.
+const VERSION = (() => { try { return (window.Android && Android.version && Android.version()) || '1.40'; } catch (e) { return '1.40'; } })();
 const REPO = 'https://github.com/jonsolberg/plektrum';
 const KOFI = 'https://ko-fi.com/jonsolberg';
 
