@@ -371,13 +371,14 @@ class BeatClock {
   start(bpm) {
     this.stop();
     this.bpm = bpm;
+    tellTactus(bpm, true);
     const ctx = Snd.init();
     this.n = 0;
     this.next = ctx.currentTime + 0.08;
     this.timer = setInterval(() => this.tick(), 25);
     this.tick();
   }
-  setBpm(b) { this.bpm = b; }
+  setBpm(b) { this.bpm = b; if (this.timer) tellTactus(b, true); }
   get running() { return !!this.timer; }
   tick() {
     const ctx = Snd.ctx;
@@ -387,7 +388,11 @@ class BeatClock {
       this.next += 60 / this.bpm;
     }
   }
-  stop() { if (this.timer) clearInterval(this.timer); this.timer = null; }
+  stop() { if (this.timer) { clearInterval(this.timer); tellTactus(this.bpm, false); } this.timer = null; }
+}
+/** Tempo and play/stop to Tactus on a Garmin watch, through the app (nothing in a browser). */
+function tellTactus(bpm, playing) {
+  try { if (window.Android && Android.tactus) Android.tactus(bpm, playing); } catch (e) {}
 }
 /** Run fn at audio time `when` (for keeping the screen in step with the sound). */
 function atTime(when, fn) {

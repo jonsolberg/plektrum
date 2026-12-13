@@ -62,6 +62,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        TactusLink.init(this);
         web = new WebView(this);
         web.setBackgroundColor(getColor(R.color.bg));
         setContentView(web);
@@ -352,6 +353,12 @@ public class MainActivity extends Activity {
     }
 
     private class Bridge {
+        /** The metronome's or the backing's tempo and play/stop, to Tactus on a Garmin watch. */
+        @JavascriptInterface
+        public void tactus(double bpm, boolean playing) {
+            TactusLink.send(bpm, playing);
+        }
+
         @JavascriptInterface
         public void keepAwake(boolean on) {
             runOnUiThread(() -> {

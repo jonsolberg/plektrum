@@ -66,7 +66,7 @@ the scale. Tap a note to hear it.
   neck and in sheet music that you can play, a *Try it* exercise and a summary. The whole course can be saved as a
   PDF book or read as an e-book: [PDF](docs/plektrum-music-theory.pdf) and [EPUB](docs/plektrum-music-theory.epub) in English,
   [PDF](docs/plektrum-musikteori.pdf) and [EPUB](docs/plektrum-musikteori.epub) in Swedish (with H note names).
-- **Metronome:** 2/4 to 12/8 plus 5/8 and 7/8, subdivisions, swing, tap tempo and accent patterns.
+- **Metronome:** 2/4 to 12/8 plus 5/8 and 7/8, subdivisions, swing, tap tempo and accent patterns. With a Garmin watch, the tempo and start/stop of the metronome and the Studio go to [Tactus](https://github.com/jonsolberg/tactus), so you feel the beat on your wrist.
 - **Quizzes** – ten questions each, with four levels (*Novice, Medium, Advanced, Expert*) and the best score kept per level.
   After every answer an explanation shows *why*, so the quizzes teach even if you know no theory.
   - *Name the chord* – from open C, G, Am and friends on Novice to diminished, augmented and extended chords on Expert.
